@@ -163,7 +163,7 @@ kbd { font: 11px ui-monospace, Menlo, monospace; border: 1px solid var(--border)
     IV is ATM constant maturity, ex-earnings where available. 1M, 3M, 6M and 12M are constant-maturity points; 9M is interpolated in total variance between 6M and 12M.
     18M and 24M come from listed expiries either side of the tenor where they exist (daily from 6 Oct 2026); otherwise from a 2-year model vol (18M interpolated between 12M and it), shown dashed and in amber, with no skew.
     Skew = 25Δ put IV − 25Δ call IV. RV is close-to-close on split- and dividend-adjusted prices, earnings day and the day after left out, over trading-day windows; each tenor is paired with its own window (1M 21d, 3M 63d, 6M 126d, 9M 189d, 12M 252d, 18M 378d, 24M 504d).
-    Realised correlation is to SPX over the same window. Implied rho = beta × SPX IV ÷ name IV, with beta from that window. SPX implied correlation uses the CBOE formula on today's members at fixed weights.
+    Realised correlation is to SPX over the same window. Implied rho = beta × SPX IV ÷ name IV, with beta from that window. SPX implied correlation uses the CBOE formula on today's members, each weighted by that day's market cap (Alphabet's two share classes as one company). It starts in mid-2017: before then under 80% of today's members have data, and leaving out the names that joined the index later pulls it well below Cboe's published index. It runs a few points above Cboe's, which uses only the 50 largest names.
     Days where the surface-fit confidence is under <span id="maskconf"></span>% are blank. Regime = SPX 1M implied vol band.
     <kbd>←</kbd> <kbd>→</kbd> step through the table.</div>
 </div>
@@ -190,7 +190,7 @@ VN.load = p => {
   if (VN.onload) VN.onload(p.t);
 };
 </script>
-<script src="names.js?v=2026-12-18T06:58"></script>
+<script src="names.js?v=2026-12-19T07:03"></script>
 <script>
 "use strict";
 const I = VN.idx;
@@ -673,7 +673,7 @@ function render() {
     sub: `Implied rho = beta × SPX IV ${T} ÷ ${esc(t)} IV ${T}, beta over ${w} days.` });
   lineChart(two2, { ...base, title: `SPX implied vs realised correlation · ${T}`, zero: false,
     series: [{ label: "Implied", color: S("--s7"), data: d.ic, w: 1.6 }, { label: `Realised ${w}d`, color: S("--s2"), data: d.rc }],
-    sub: "Index correlation, 0–100. CBOE formula on today's SPX members at fixed weights." });
+    sub: "Index correlation, 0–100. CBOE formula on today's SPX members, weighted by each day's market cap; from mid-2017 (see note below)." });
   compareCard(p, base);
   const lower = $("lower"); lower.innerHTML = "";
   termCard(lower, p);
